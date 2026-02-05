@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Performance Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            text-align: center;
+            color: #555;
+            margin-top: -10px;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            width: 22%;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            margin-bottom: 10px;
+        }
+        .revenue { border-top: 5px solid #2ecc71; }
+        .customers { border-top: 5px solid #3498db; }
+        .orders { border-top: 5px solid #f1c40f; }
+        .growth { border-top: 5px solid #9b59b6; }
+
+        canvas {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Business Performance Dashboard</h1>
+<h2>Sriniths Sights Pvt. Ltd.</h2>
+
+<!-- KPI Cards -->
+<div class="cards">
+    <div class="card revenue">
+        <h3>Total Revenue</h3>
+        <p>₹ 11,40,000</p>
+    </div>
+    <div class="card customers">
+        <h3>Total Customers</h3>
+        <p>400</p>
+    </div>
+    <div class="card orders">
+        <h3>Total Orders</h3>
+        <p>650</p>
+    </div>
+    <div class="card growth">
+        <h3>Growth Rate</h3>
+        <p>+18%</p>
+    </div>
+</div>
+
+<!-- Revenue Chart -->
+<canvas id="revenueChart"></canvas>
+
+<script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Monthly Revenue (₹)',
+                data: [150000, 170000, 180000, 190000, 210000, 240000],
+                borderWidth: 3,
+                tension: 0.3
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
